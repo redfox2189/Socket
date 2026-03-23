@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+<style>
+#MessageBox{
+    width: 80%;
+    height: 85%;
+    position:grid;
+    background-color: #f0f0f0;
+    padding: 20px;
+    border: black solid 1px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+body{
+    display:grid;
+    justify-items:center;
+    align-items:center;
+    height:100vh;
+    background-color: #e0e0e0;
+}
+</style>
 <body>
     <div id="MessageBox">
         <ul id="Messages"></ul>
@@ -13,4 +31,25 @@
         <input type="text" id="InputText" placeholder="Type your message here...">
         <button id="SendButton">Send</button>
     </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const Send = document.getElementById("SendButton");
+        const input = document.getElementById("InputText");
+        const messages = document.getElementById("Messages");
+        Send.addEventListener("click", (e) => {
+            e.preventDefault();
+            const message = input.value;
+            socket.emit("howdy", message);
+            input.value = "";
+        });
+
+        socket.on("hello", (msg) => {
+            const messages = document.getElementById("Messages");
+            const li = document.createElement("li");
+            li.textContent = msg;
+            messages.appendChild(li);
+        });
+    </script>
 </body>
